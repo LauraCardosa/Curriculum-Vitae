@@ -1,0 +1,538 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@700&display=swap');
+
+/*
+  WARM MODERN PALETTE
+  ===================
+  Inspirado en tonos tierra, maderas claras y un toque de color vibrante
+  para crear una sensación acogedora, profesional y moderna.
+*/
+:root {
+    /* Paleta de Colores */
+    --color-background: #FDFCF9;      /* Un blanco roto muy cálido, como lino */
+    --color-surface: #FFFFFF;         /* Blanco puro para tarjetas y elementos elevados */
+    --color-primary: #B45309;          /* Naranja ámbar, vibrante pero terroso */
+    --color-primary-dark: #92400E;     /* Una versión más oscura para estados hover/active */
+    --color-secondary: #F7EFE5;        /* Un beige suave para fondos de sección */
+    --color-text: #3F342B;             /* Marrón oscuro para texto, alta legibilidad */
+    --color-text-muted: #8C7E72;       /* Un tono más suave para metadatos y texto secundario */
+    --color-border: #EAE1D9;           /* Color sutil para bordes y separadores */
+
+    /* Tipografía */
+    --font-body: 'Inter', sans-serif;
+    --font-heading: 'Poppins', sans-serif;
+
+    /* Sistema de Espaciado (múltiplos de 4) */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+
+    /* Sombras */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+    /* Transiciones */
+    --transition-fast: all 0.2s ease-in-out;
+    --transition-normal: all 0.3s ease-in-out;
+
+    /* Radio de bordes */
+    --border-radius-md: 8px;
+    --border-radius-lg: 16px;
+    --border-radius-full: 9999px;
+}
+
+/* --- RESET BÁSICO Y ESTILOS GLOBALES --- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    padding-top: var(--space-8); /* Espacio para el header fijo */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: var(--space-3);
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- CLASES DE UTILIDAD --- */
+.container {
+    width: 100%;
+    max-width: 1024px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--space-5);
+    padding-right: var(--space-5);
+}
+
+.grid-responsive {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+}
+
+.card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-md);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-normal);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.muted-text {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.btn {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: var(--border-radius-full);
+    padding: var(--space-3) var(--space-5);
+    transition: var(--transition-fast);
+    user-select: none;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    color: var(--color-surface);
+    text-decoration: none;
+}
+
+.btn-secondary {
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    border-color: var(--color-border);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-secondary);
+    border-color: var(--color-border);
+    text-decoration: none;
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--color-primary-dark);
+    outline-offset: 2px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+
+/* --- COMPONENTES PRINCIPALES --- */
+
+.logo {
+    text-decoration: none;
+}
+
+.logo span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    border-radius: var(--border-radius-full);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1rem;
+    transition: var(--transition-normal);
+}
+
+.logo:hover span {
+    transform: scale(1.1) rotate(10deg);
+    background-color: var(--color-primary-dark);
+}
+
+/* Header */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: var(--space-4) 0;
+    background-color: rgba(253, 252, 249, 0.8); /* --color-background con transparencia */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-border);
+    transition: var(--transition-fast);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+header nav ul {
+    display: none; /* Oculto en móvil, gestionado por JS y media query */
+    list-style: none;
+    gap: var(--space-5);
+}
+
+header nav a {
+    font-weight: 600;
+    color: var(--color-text);
+    text-decoration: none;
+}
+header nav a:hover {
+    color: var(--color-primary);
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: var(--space-7) 0;
+    background-color: var(--color-secondary);
+}
+
+.hero img {
+    width: 150px;
+    height: 150px;
+    border-radius: var(--border-radius-full);
+    object-fit: cover;
+    object-position: center; /* Asegura un centrado general */
+    margin: 0 auto var(--space-4);
+    border: 6px solid var(--color-surface);
+    box-shadow: var(--shadow-lg);
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-2);
+}
+
+.hero p {
+    font-size: 1.125rem;
+    color: var(--color-text-muted);
+    max-width: 600px;
+    margin: 0 auto var(--space-5);
+}
+
+/* Blog / Proyectos */
+.post-card h3 {
+    margin-bottom: var(--space-2);
+}
+
+/* Footer */
+footer {
+    background-color: var(--color-secondary);
+    padding: var(--space-6) 0;
+    text-align: center;
+    margin-top: var(--space-7);
+    border-top: 1px solid var(--color-border);
+}
+
+footer ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: var(--space-5);
+    margin-top: var(--space-4);
+}
+
+/* --- MENÚ HAMBURGUESA --- */
+.hamburger {
+    display: block;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: var(--space-2);
+    z-index: 1001;
+}
+
+.hamburger-box {
+    width: 30px;
+    height: 24px;
+    position: relative;
+}
+
+.hamburger-inner,
+.hamburger-inner::before,
+.hamburger-inner::after {
+    width: 100%;
+    height: 3px;
+    background-color: var(--color-text);
+    position: absolute;
+    border-radius: var(--border-radius-full);
+    transition: transform 0.3s ease;
+}
+
+.hamburger-inner { top: 50%; transform: translateY(-50%); }
+.hamburger-inner::before, .hamburger-inner::after { content: ''; }
+.hamburger-inner::before { top: -10px; }
+.hamburger-inner::after { bottom: -10px; }
+
+.hamburger.is-active .hamburger-inner { transform: rotate(45deg); }
+.hamburger.is-active .hamburger-inner::before { top: 0; transform: rotate(0); }
+.hamburger.is-active .hamburger-inner::after { bottom: 0; transform: rotate(-90deg); }
+
+
+/* --- MEDIA QUERIES (Mobile-First) --- */
+
+/* Tablet y superior */
+@media (min-width: 768px) {
+    .hamburger {
+        display: none;
+    }
+
+    header nav ul {
+        display: flex;
+    }
+
+    .grid-responsive {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Navegación móvil (se oculta) */
+    header nav.is-active {
+        transform: translateX(100%);
+    }
+}
+
+
+/* Estilos para la navegación móvil cuando está activa */
+@media (max-width: 767px) {
+    header nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-color: var(--color-background);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+    }
+
+    header nav.is-active {
+        transform: translateX(0);
+    }
+
+    header nav ul {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        gap: var(--space-6);
+    }
+
+    header nav a {
+        font-size: 1.5rem;
+    }
+}
+
+/* --- ABOUT PAGE STYLES --- */
+
+/* Animación de entrada */
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-up {
+    /* Esta clase puede ser añadida con JS para activar la animación al hacer scroll */
+    animation: fade-up 0.6s ease-out forwards;
+}
+
+/* Biografía */
+#biografia .card p {
+    max-width: 70ch; /* Límite para una lectura cómoda */
+    margin-bottom: var(--space-4);
+}
+
+#biografia .card.text-center p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+#biografia .card p:last-child {
+    margin-bottom: 0;
+}
+
+/* Habilidades y Experiencia */
+#habilidades .card ul,
+#experiencia .card ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: var(--space-4);
+}
+
+#habilidades .card li,
+#experiencia .card li {
+    position: relative;
+    padding-left: 1.8em; /* Espacio para el icono */
+    margin-bottom: var(--space-3);
+}
+
+#habilidades .card li::before,
+#experiencia .card li::before {
+    content: '✓'; /* Icono de check */
+    position: absolute;
+    left: 0;
+    top: 2px;
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 1.1em;
+}
+
+#experiencia .card h3 {
+    margin-bottom: var(--space-1);
+}
+
+#experiencia .card .muted-text {
+    display: block;
+    margin-bottom: var(--space-4);
+}
+
+/* CTA Final */
+#cta-final .card {
+    background-color: var(--color-secondary);
+}
+
+/* --- MICRO-INTERACCIONES Y ANIMACIONES SUTILES --- */
+
+/* Asegurar que las transiciones estén definidas */
+.hero img,
+header nav a,
+.btn,
+footer .social-links a,
+.card h3 {
+    transition: var(--transition-normal);
+}
+
+/* Efecto en la imagen de perfil */
+.hero img:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Efecto en los enlaces de navegación */
+header nav a {
+    display: inline-block; /* Necesario para transform */
+}
+header nav a:hover {
+    transform: translateY(-2px);
+    color: var(--color-primary);
+}
+
+/* Efecto en los botones */
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Efecto en los iconos de redes sociales del footer */
+footer .social-links a {
+    display: inline-block;
+}
+footer .social-links a:hover {
+    transform: scale(1.15) rotate(-5deg);
+    color: var(--color-text);
+}
+
+/* Efecto en el título de las tarjetas */
+.card:hover h3 {
+    color: var(--color-primary);
+    transform: scale(1.02);
+}
+
+/* --- BLOG PAGE STYLES --- */
+
+/* Contenedor principal de los posts */
+#posts .grid-responsive {
+    /* En pantallas grandes, volvemos a una sola columna para mejor legibilidad */
+    @media (min-width: 1024px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+#posts .card {
+    /* Hacemos que la tarjeta sea un contenedor flex para alinear el botón abajo */
+    display: flex;
+    flex-direction: column;
+}
+
+#posts .card h3 {
+    /* Un color específico para los títulos del blog si se desea */
+    color: var(--color-primary-dark);
+}
+
+#posts .card p {
+    /* Aseguramos que el texto del extracto crezca */
+    flex-grow: 1;
+}
+
+#posts .card .btn {
+    /* El botón se alinea al final del párrafo */
+    align-self: flex-start; /* Alinea el botón a la izquierda */
+}
